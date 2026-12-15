@@ -1,0 +1,34 @@
+---
+// Source for public/og/*.png: screenshot each page at 1200x630.
+import StaticOgImage from '../../components/StaticOgImage.astro'
+import Computer from '../../components/Computer.astro'
+import Plotter from '../../components/Plotter.astro'
+import Portrait from '../../components/Portrait.astro'
+import Spirograph from '../../components/Spirograph.astro'
+import Logo from '../../components/icons/Logo.astro'
+
+export function getStaticPaths() {
+    return [
+        { params: { page: 'index' }, props: { title: 'Thomas Meerpohl', text: 'Full-stack developer and co-CEO at Shrimp Digital', color: 'var(--paper)', Art: Portrait } },
+        { params: { page: 'what' }, props: { title: 'My work', text: 'Business apps, music tools and side projects since 2016', color: 'var(--yellow)', Art: Computer } },
+        { params: { page: 'graphics' }, props: { title: 'Graphics lab', text: 'Six browser tools for generative art, typography and dithering', color: 'var(--color-brand)', Art: Spirograph } },
+        { params: { page: 'plotter' }, props: { title: 'xpen Studio', text: 'My desktop app for drawing with a pen plotter', color: 'var(--pink)', Art: Plotter } },
+        { params: { page: 'imprint' }, props: { title: 'Imprint', text: 'Address and contact info', color: 'var(--paper)', Art: Logo } },
+    ]
+}
+
+const { title, text, color, Art } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex,nofollow" />
+        <title>{title}</title>
+    </head>
+    <body>
+        <StaticOgImage title={title} text={text} color={color}><Art /></StaticOgImage>
+    </body>
+</html>

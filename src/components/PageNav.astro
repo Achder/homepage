@@ -1,53 +1,78 @@
 ---
-import StyledLink from './StyledLink.astro'
-import Menu from './icons/Menu.astro'
-import Close from './icons/Close.astro'
-import Logo from '../components/icons/Logo.astro'
+import Arrow from './icons/Arrow.astro'
+import Logo from './icons/Logo.astro'
 
-type Props = {
-    class?: string
-}
-
-const { class: className } = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const links = [
+    { href: '/', label: 'Home' },
+    { href: '/what', label: 'Work' },
+    { href: '/graphics', label: 'Graphics lab' },
+    { href: '/plotter', label: 'xpen' },
+]
+const active = links.some(({ href }) => href === path) || path === '/imprint' ? path : '/graphics'
 ---
 
-<div class="z-50">
-    <div class="flex relative z-20">
-        <button id="menu" class="py-4 sm:hidden flex gap-4 text-4xl font-bold items-center" aria-label="Main menu">
-            <span id="menu-icon"><Menu /></span>
-            <span id="close-icon" class="hidden"><Close /></span>
-        </button>
-    </div>
-    <nav
-        id="page-nav"
-        class:list={[
-            className,
-            'bg-black flex-col hidden items-center sm:flex sm:flex-row border-brand border-b-32 sm:border-0 justify-start gap-4 sm:gap-6 pl-4 pb-8 sm:px-0 sm:py-8 absolute sm:static z-10 left-0 right-0 text-xl sm:text-base shadow-xl sm:shadow-none',
-        ]}
-    >
-        <StyledLink href="/">
-            <Logo />
-        </StyledLink>
-        <StyledLink href="/what"> What I do</StyledLink>
-        <StyledLink href="/squaddle">Squaddle </StyledLink>
-        <StyledLink href="/meta-balls">Metaballs</StyledLink>
-        <StyledLink href="/swirly">Swirly</StyledLink>
-        <StyledLink href="/wordy">Wordy</StyledLink>
-        <StyledLink href="/grid?seed=0.6840244818856169">Grid</StyledLink>
-        <StyledLink href="/dither">Dither</StyledLink>
+<header class="wrap">
+    <a class="relative justify-self-start pr-4" href="/" aria-label="Thomas Meerpohl, home">
+        <Logo />
+        <svg
+            class="absolute -top-2 right-0 w-7 text-blue"
+            viewBox="0 0 28 26"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+        >
+            <path d="M3 12 6 2M10 15 20 5M15 23 26 19" />
+        </svg>
+    </a>
+    <nav aria-label="Main">
+        {links.map(({ href, label }) => (
+            <a href={href} aria-current={active === href ? 'page' : undefined}>
+                {label}
+                {active === href && (
+                    <svg viewBox="0 0 76 9" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M2 7Q28 0 73 4Q31 3 10 8" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                )}
+            </a>
+        ))}
     </nav>
-</div>
+    <a href="mailto:info@meerpohl.dev" class="pill">Say hello <Arrow /></a>
+</header>
 
-<script>
-    const pageNav = document.getElementById('page-nav')!
-    const menuButton = document.getElementById('menu')!
-    const menuIcon = document.getElementById('menu-icon')!
-    const closeIcon = document.getElementById('close-icon')!
+<style>
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 22px 0;
+        border-bottom: 1.5px solid;
+    }
 
-    menuButton.addEventListener('click', () => {
-        pageNav.classList.toggle('hidden')
-        pageNav.classList.toggle('flex')
-        menuIcon.classList.toggle('hidden')
-        closeIcon.classList.toggle('hidden')
-    })
-</script>
+    .pill { justify-self: end }
+
+    nav {
+        display: flex;
+        gap: clamp(24px, 3.4vw, 56px);
+        font-size: 1.08rem;
+        font-weight: 800;
+        letter-spacing: 0;
+    }
+
+    nav a { position: relative; padding-block: 8px }
+    nav a:hover, nav a[aria-current] { color: var(--blue) }
+    nav svg {
+        position: absolute;
+        bottom: 1px;
+        left: -6%;
+        width: 112%;
+        height: 8px;
+    }
+
+    @media (max-width: 720px) {
+        header { grid-template-columns: auto auto; padding: 14px 0 10px; row-gap: 12px }
+        nav { grid-area: 2 / 1 / 3 / -1; gap: 8px; justify-content: space-between; font-size: 1rem }
+    }
+</style>

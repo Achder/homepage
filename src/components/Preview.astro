@@ -1,25 +1,24 @@
 ---
 import { Image } from 'astro:assets'
 type Props = {
-    id?: string
+    alt: string
     src: ImageMetadata
     class?: string
 }
 
-const { id, src, class: className } = Astro.props
+const { alt, src, class: className } = Astro.props
 ---
 
 <button
     type="button"
-    aria-label="Open image"
-    class="gallery-item group relative block w-full cursor-zoom-in overflow-hidden rounded-sm bg-black aspect-[1/1.414] transition-transform duration-200 ease-out hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    aria-label={`Open ${alt}`}
+    class="gallery-item group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border-2 border-dark bg-black aspect-[1/1.414] transition-transform duration-200 ease-out hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 >
     <Image
-        id={id}
         class:list={['h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105', className]}
         src={src}
-        alt=""
-        loading="eager"
+        alt={alt}
+        loading="lazy"
     />
     <span
         class="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/30"

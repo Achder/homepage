@@ -1,42 +1,17 @@
 ---
-import MePig from '../images/pig.jpg'
-import One from '../images/1.webp'
-import Two from '../images/2.webp'
-import Three from '../images/3.webp'
-import Smile from '../images/smile.webp'
-import Cobra from '../images/cobra.webp'
-import Ball from '../images/ball.webp'
-import Code from '../images/code.jpeg'
-import Easy from '../images/easy.jpeg'
-import Hello from '../images/hello.jpeg'
-import Pow from '../images/pow.jpeg'
-import Dunes from '../images/dunes.jpg'
-import Swirl from '../images/swirl.jpeg'
-import Preview from '../components/Preview.astro'
-import Lightbox from '../components/Lightbox.astro'
+import { Font } from 'astro:assets'
 import PageLayout from '../layouts/PageLayout.astro'
-import LinkButton from '../components/LinkButton.astro'
-import Heading from '../components/Heading.astro'
-import About from '../components/About.astro'
-import { Image } from 'astro:assets'
-import FitTrackOg from '../images/fittrack-og.png'
-import ShrimpTideOg from '../images/shrimptide-og.webp'
+import Portrait from '../components/Portrait.astro'
+import SocialNav from '../components/SocialNav.astro'
+import Arrow from '../components/icons/Arrow.astro'
+import Computer from '../components/Computer.astro'
+import Spirograph from '../components/Spirograph.astro'
+import Plotter from '../components/Plotter.astro'
 
-const sideProjects = [
-    {
-        name: 'FitTrack AI',
-        href: 'https://ai.fit.meerpohl.dev',
-        image: FitTrackOg,
-        description:
-            'Describe your goal and the AI writes your training plan. Log every set and see your progress.',
-    },
-    {
-        name: 'Shrimp Tide',
-        href: 'https://shrimptide.app',
-        image: ShrimpTideOg,
-        description:
-            'Time tracking for software agencies. Book hours onto customers, projects and tasks, approve them, and hand them to invoicing without a spreadsheet in between.',
-    },
+const sections = [
+    { href: '/what', title: 'My work', color: 'var(--yellow)', Art: Computer },
+    { href: '/graphics', title: 'Graphics lab', color: 'var(--color-brand)', Art: Spirograph },
+    { href: '/plotter', title: 'xpen Studio', color: 'var(--pink)', Art: Plotter },
 ]
 
 const siteUrl = Astro.site?.toString() ?? 'https://meerpohl.dev'
@@ -45,10 +20,11 @@ const personSchema = JSON.stringify({
     '@type': 'Person',
     name: 'Thomas Meerpohl',
     url: siteUrl,
-    jobTitle: 'Freelance JavaScript and TypeScript Developer',
+    jobTitle: 'Full-stack developer and Co-CEO',
+    worksFor: { '@type': 'Organization', name: 'Shrimp Digital GmbH', url: 'https://shrimpdigital.de/en/' },
     description:
-        'Freelance JavaScript and TypeScript developer building websites, web applications, and cross-platform apps.',
-    email: 'mailto:thomas.meerpohl@gmail.com',
+        'Full-stack developer in Dresden making web applications, generative art and pen plots.',
+    email: 'mailto:info@meerpohl.dev',
     address: {
         '@type': 'PostalAddress',
         addressLocality: 'Dresden',
@@ -65,104 +41,147 @@ const personSchema = JSON.stringify({
 ---
 
 <PageLayout
-    title="Freelance JavaScript And TypeScript Developer In Dresden | Thomas Meerpohl"
-    description="Thomas Meerpohl is a freelance JavaScript and TypeScript developer based in Dresden, Germany. He builds websites, web applications, and cross-platform apps."
+    title="Thomas Meerpohl | Full-stack developer & co-CEO at Shrimp Digital"
+    description="I’m Thomas, a full-stack developer and co-CEO at Shrimp Digital GmbH in Dresden. Explore my projects, graphics tools, generative art and xpen, my pen plotter app."
     ogImagePath="/og/index.png"
-    ogImageTarget="#profile"
     sectionPadding={false}
 >
     <Fragment slot="head">
+        <Font cssVariable="--font-caveat" preload />
         <script is:inline type="application/ld+json" set:html={personSchema} />
     </Fragment>
 
-    <section
-        class="relative grid w-full p-0 sm:p-10 lg:p-20 justify-items-start"
-        style=`background-image: url(${MePig.src}); background-size: cover; background-position: center;`
-    >
-        <div
-            class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_45%)]"
-            aria-hidden="true"
-        >
-        </div>
-        <div
-            class="relative z-10 grid gap-20 bg-brand sm:rounded-sm shadow-lg/30 shadow-black py-20 px-4 sm:px-10 max-w-3xl"
-        >
-            <div class="contact grid justify-items-start content-end gap-8">
-                <h1 class="font-black leading-[0.8] text-balance text-white text-shadow-lg/10">
-                    <span class="block text-3xl text-shadow-lg/10 font-rethink font-black no-underline">
-                        Hi, I'm your freelance webdeveloper
+    <div class="wrap">
+        <section class="intro">
+            <div>
+                <p class="hello">
+                    Hey, I’m
+                    <svg width="0.85em" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 22 11 4m5 21L31 8M23 34l17-6" />
+                    </svg>
+                </p>
+                <h1>Thomas<br />Meerpohl<span>.</span></h1>
+                <p class="bio">
+                    Full-stack developer and co-CEO at
+                    <a class="ink-link" href="https://shrimpdigital.de/en/">Shrimp Digital GmbH<Arrow /></a>.
+                    I build web apps and teach pens to draw.
+                </p>
+                <div class="details">
+                    <span>
+                        <svg width="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="2.8" />
+                        </svg>
+                        Dresden, Germany
                     </span>
-                    <span
-                        class="block leading-none text-shadow-lg/10 font-rethink font-extrabold no-underline text-7xl"
-                    >
-                        Thomas Meerpohl
-                    </span>
-                </h1>
-                <LinkButton href="mailto:thomas.meerpohl@gmail.com" class="text-2xl">Contact me</LinkButton>
+                    <SocialNav class="flex gap-5" />
+                </div>
             </div>
+            <div class="portrait"><Portrait /></div>
+        </section>
 
-            <div class="grid gap-10 max-w-3xl contact">
-                <About />
-            </div>
-        </div>
-    </section>
-
-    <section class="px-4 sm:px-10 grid gap-20 pt-40 bg-dark justify-self-stretch grid-cols-[minmax(0,1fr)]">
-        <Heading type="h2">Side Projects</Heading>
-
-        <div class="grid gap-10 grid-cols-1 lg:grid-cols-2 w-full">
-            {
-                sideProjects.map((project) => (
-                    <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="group grid content-start gap-6 bg-brand rounded-sm p-6 sm:p-8 shadow-lg/30 shadow-black transition duration-200 ease-out hover:scale-[1.01] hover:shadow-2xl/50"
-                    >
-                        <Image
-                            src={project.image}
-                            alt={`${project.name} preview`}
-                            class="aspect-1200/630 w-full rounded-sm object-cover ring-1 ring-black/20"
-                            loading="eager"
-                        />
-                        <Heading type="h3" class="not-italic font-rethink flex items-center gap-3">
-                            {project.name}
-                            <span
-                                aria-hidden="true"
-                                class="text-3xl leading-none transition-transform duration-200 group-hover:translate-x-1"
-                            >
-                                →
-                            </span>
-                        </Heading>
-                        <p class="text-white">{project.description}</p>
-                    </a>
-                ))
-            }
-        </div>
-    </section>
-
-    <section
-        class="px-4 sm:px-10 grid gap-20 py-40 bg-dark justify-self-stretch grid-cols-[minmax(0,1fr)] overflow-clip"
-    >
-        <Heading type="h2">Gallery</Heading>
-
-        <div
-            class="grid justify-items-stretch sm:justify-items-center grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 w-full"
-        >
-            <Preview src={Cobra} />
-            <Preview src={One} />
-            <Preview src={Dunes} />
-            <Preview src={Pow} />
-            <Preview src={Ball} />
-            <Preview src={Easy} />
-            <Preview src={Smile} />
-            <Preview src={Three} />
-            <Preview src={Code} />
-            <Preview src={Two} />
-            <Preview src={Hello} />
-            <Preview src={Swirl} />
-        </div>
-    </section>
-
-    <Lightbox />
+        <nav class="sections" aria-label="Explore">
+            {sections.map(({ href, title, color, Art }) => (
+                <a href={href} class="panel" style={{ backgroundColor: color }}>
+                    <div class="label">{title}<span><Arrow /></span></div>
+                    <div class="art"><Art /></div>
+                </a>
+            ))}
+        </nav>
+    </div>
 </PageLayout>
+
+<style>
+    .intro {
+        display: grid;
+        grid-template-columns: 53% 47%;
+        align-items: center;
+        padding: clamp(36px, 3.2vw, 52px) 0 clamp(44px, 4vw, 64px);
+    }
+
+    .hello {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        color: var(--blue);
+        font: 700 clamp(2.2rem, 3.5vw, 3.25rem)/1 var(--font-caveat), cursive;
+        transform: rotate(-6deg);
+        margin: 0 0 16px 3px;
+    }
+
+    h1 {
+        font-weight: 800;
+        font-size: min(9.7vw, 139px);
+        line-height: 0.91;
+        letter-spacing: 0.003em;
+        margin-left: -0.045em;
+    }
+
+    h1 span { color: var(--blue) }
+    .bio {
+        margin-top: clamp(24px, 2.3vw, 36px);
+        max-width: 22em;
+        font-size: clamp(1.18rem, 1.8vw, 1.65rem);
+        line-height: 1.38;
+        text-wrap: pretty;
+    }
+
+    .bio a { white-space: nowrap }
+    .bio :global(svg) { display: inline; width: 0.83em; margin: 0 0 0 2px; vertical-align: text-bottom }
+    .details, .details span { display: flex; align-items: center }
+    .details { gap: 24px; margin-top: 30px }
+    .details span {
+        gap: 7px;
+        border-right: 1px solid;
+        padding-right: 24px;
+        letter-spacing: 0;
+        font-weight: 800;
+    }
+
+    .sections {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: min(2vw, 32px);
+        padding-bottom: 72px;
+    }
+
+    .sections a { padding: clamp(14px, 1.8vw, 28px) }
+    .label {
+        font-size: min(2.05vw, 30px);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        line-height: 1.05;
+    }
+
+    .label span {
+        border: 2px solid;
+        border-radius: 50%;
+        padding: 0.33em;
+        font-size: 0.7em;
+        background: var(--paper);
+    }
+    .sections a:hover .label span { color: white; background: var(--color-dark); border-color: var(--color-dark) }
+    .art { margin: 1.3rem auto 0; width: 87% }
+
+    @media (max-width: 800px) {
+        .intro { grid-template-columns: 1fr; gap: 32px }
+        h1 { font-size: min(19.5vw, 110px) }
+        .bio { max-width: 26em }
+        .portrait { width: min(98%, 430px); justify-self: center }
+        .details { gap: 16px; font-size: 0.94rem; margin-top: 24px }
+        .details span { padding-right: 16px }
+        .sections { grid-template-columns: 1fr; gap: 24px }
+        .sections a { padding: 22px }
+        .label { font-size: clamp(1.45rem, 6vw, 2rem) }
+        .art { max-width: 300px }
+    }
+
+    @media (max-width: 365px) {
+        .details { gap: 10px; font-size: 0.85rem }
+        .details span { padding-right: 10px }
+        .details :global(nav) { gap: 12px }
+    }
+</style>

@@ -1,5 +1,4 @@
 ---
-import StyledLink from './StyledLink.astro'
 import Bluesky from './icons/Bluesky.astro'
 import Github from './icons/Github.astro'
 import LinkedIn from './icons/LinkedIn.astro'
@@ -11,17 +10,21 @@ type Props = {
 const { class: className, ...rest } = Astro.props
 ---
 
-<nav class:list={[className]} {...rest}>
-    <StyledLink href="https://www.linkedin.com/in/thomas-meerpohl-0609b619b/">
+<nav aria-label="Social profiles" class:list={[className]} {...rest}>
+    <a href="https://www.linkedin.com/in/thomas-meerpohl-0609b619b/">
         <span class="sr-only">LinkedIn</span>
         <LinkedIn />
-    </StyledLink>
-    <StyledLink href="https://bsky.app/profile/meerpohl.dev">
+    </a>
+    <a href="https://bsky.app/profile/meerpohl.dev">
         <span class="sr-only">Bluesky</span>
         <Bluesky />
-    </StyledLink>
-    <StyledLink href="https://github.com/Achder">
-        <span class="sr-only">Github</span>
+    </a>
+    <a href="https://github.com/Achder">
+        <span class="sr-only">GitHub</span>
         <Github />
-    </StyledLink>
+    </a>
 </nav>
+
+<style>
+    a:hover { color: var(--blue) }
+</style>

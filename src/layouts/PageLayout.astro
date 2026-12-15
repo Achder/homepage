@@ -1,5 +1,4 @@
 ---
-import StyledLink from '../components/StyledLink.astro'
 import SocialNav from '../components/SocialNav.astro'
 import PageNav from '../components/PageNav.astro'
 import '../app.css'
@@ -42,7 +41,7 @@ if (!ogImagePath) {
 ---
 
 <!doctype html>
-<html lang="en" class="bg-dark h-full" style={{ scrollbarGutter: 'stable' }}>
+<html lang="en">
     <head>
         <title>{title}</title>
 
@@ -51,7 +50,7 @@ if (!ogImagePath) {
         <meta name="author" content="Thomas Meerpohl" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta charset="utf-8" />
-        <meta name="theme-color" content="#000" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#faf9f2" media="(prefers-color-scheme: light)" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="canonical" href={canonicalUrl.toString()} />
 
@@ -85,36 +84,26 @@ if (!ogImagePath) {
 
         <link rel="preload" href="/fonts/RethinkSans-Regular.woff2" as="font" type="font/woff2" crossorigin="" />
         <link rel="preload" href="/fonts/RethinkSans-ExtraBold.woff2" as="font" type="font/woff2" crossorigin="" />
-        <link rel="preload" href="/fonts/Fraunces-Italic-VariableFont.ttf" as="font" type="font/ttf" crossorigin="" />
         <slot name="head" />
     </head>
 
-    <body class="min-h-dvh tracking-wider font-rethink font-normal bg-brand text-dark">
-        <div
-            class="px-4 sm:px-10 flex justify-between items-center gap-4 bg-black text-white shadow-lg/20 shadow-black relative z-20"
-        >
-            <PageNav />
-            <SocialNav class="justify-end gap-8 py-8 hidden sm:flex" />
-        </div>
-
-        <main
-            class:list={[
-                'grid justify-items-center',
-                {
-                    'gap-20 py-10 sm:py-20': sectionPadding,
-                },
-            ]}
-        >
+    <body class="font-rethink text-dark">
+        <PageNav />
+        <main class:list={{ 'py-10 sm:py-18': sectionPadding }}>
             <slot />
         </main>
-
-        <SocialNav class="flex justify-center gap-8 py-4 sm:hidden" />
-
-        <footer class="px-10 flex gap-4 py-4 justify-center justify-self-end sm:justify-end">
-            ⓒ Thomas Meerpohl {new Date().getFullYear()}
-            <StyledLink href="/imprint">Imprint</StyledLink>
+        <footer class="wrap flex items-center justify-between gap-5 py-7 text-sm max-sm:flex-col">
+            <span>© {new Date().getFullYear()} Thomas Meerpohl</span>
+            <SocialNav class="flex gap-5" />
+            <a class="underline underline-offset-4 hover:text-blue" href="/imprint">Imprint</a>
         </footer>
     </body>
+
+    <style>
+        body { display: flex; flex-direction: column; min-height: 100dvh }
+        main { flex: 1 }
+        footer { border-top: 1.5px solid }
+    </style>
 
     <style is:global>
         @font-face {

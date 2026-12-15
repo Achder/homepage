@@ -1,0 +1,89 @@
+---
+import PageLayout from '../layouts/PageLayout.astro'
+import Heading from '../components/Heading.astro'
+import Preview from '../components/Preview.astro'
+import Lightbox from '../components/Lightbox.astro'
+import Arrow from '../components/icons/Arrow.astro'
+import One from '../images/1.webp'
+import Two from '../images/2.webp'
+import Three from '../images/3.webp'
+import Smile from '../images/smile.webp'
+import Cobra from '../images/cobra.webp'
+import Ball from '../images/ball.webp'
+import Code from '../images/code.jpeg'
+import Easy from '../images/easy.jpeg'
+import Hello from '../images/hello.jpeg'
+import Pow from '../images/pow.jpeg'
+import Dunes from '../images/dunes.jpg'
+import Swirl from '../images/swirl.jpeg'
+
+const tools = [
+    { name: 'Squaddle', href: '/squaddle', description: 'Stack ellipses and add a little wobble.', color: 'var(--yellow)' },
+    { name: 'Metaballs', href: '/meta-balls', description: 'Make blobs that can’t keep their distance.', color: 'var(--pink)' },
+    { name: 'Swirly', href: '/swirly', description: 'Twist a gradient into a spiral poster.', color: 'var(--color-brand)' },
+    { name: 'Wordy', href: '/wordy', description: 'Give your words a very long shadow.', color: '#a8e4c4' },
+    { name: 'Grid', href: '/grid?seed=0.6840244818856169', description: 'Bend straight lines with fractal noise.', color: '#a7ccff' },
+    { name: 'Dither', href: '/dither', description: 'Turn a photo into thousands of tiny dots.', color: '#ffb583' },
+]
+
+const gallery = [
+    { src: Cobra, alt: 'Cobra, a purple and gold ribbon on black' },
+    { src: One, alt: 'Orange folds against turquoise and blue' },
+    { src: Dunes, alt: 'Dunes, a stack of glowing rainbow curves' },
+    { src: Pow, alt: 'Pow! in a swirl of pink and blue' },
+    { src: Ball, alt: 'A rainbow sphere on black' },
+    { src: Easy, alt: 'Easy in yellow with a pink shadow' },
+    { src: Smile, alt: 'A blue smiley trailing a neon spiral' },
+    { src: Three, alt: 'A ribbon fading from orange to purple' },
+    { src: Code, alt: 'Code below a wave of red and blue' },
+    { src: Two, alt: 'Turquoise waves on bright red' },
+    { src: Hello, alt: 'Hello with twisting rainbow shadows' },
+    { src: Swirl, alt: 'A copper and violet swirl on black' },
+]
+---
+
+<PageLayout
+    title="Graphics lab & gallery | Thomas Meerpohl"
+    description="Play with six browser tools for generative art, typography and dithering. Browse my gallery of prints and experiments."
+    ogImagePath="/og/graphics.png"
+>
+    <div class="wrap">
+        <Heading type="h1">Graphics lab<span class="text-blue">.</span></Heading>
+        <p class="mt-6 text-xl sm:text-2xl">
+            Pick a tool and play with the sliders. Or jump to the <a href="#gallery" class="ink-link">gallery ↓</a>
+        </p>
+
+        <nav class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Graphics tools">
+            {tools.map(({ name, href, description, color }) => (
+                <a class="panel p-6" href={href} style={{ backgroundColor: color }}>
+                    <div class="flex items-center justify-between">
+                        <svg viewBox="0 0 100 80" width="100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                            {name === 'Squaddle' && Array.from({ length: 10 }, (_, i) => <ellipse cx="50" cy={17 + i * 5} rx="37" ry="13" transform="rotate(-12 50 40)" />)}
+                            {name === 'Metaballs' && <path fill="currentColor" d="M32 13C59 15 45 39 73 38a19 19 0 1 1-19 20C51 40 23 71 11 44A23 23 0 0 1 32 13M83 11a10 10 0 1 0 0 20 10 10 0 1 0 0-20" />}
+                            {name === 'Swirly' && Array.from({ length: 20 }, (_, i) => <ellipse cx="50" cy="40" rx="38" ry="17" transform={`rotate(${i * 9} 50 40)`} />)}
+                            {name === 'Wordy' && Array.from({ length: 6 }, (_, i) => <text x={9 + i * 3} y={71 - i * 3} font-size="57" font-weight="800" fill={color}>Aa</text>)}
+                            {name === 'Grid' && Array.from({ length: 12 }, (_, i) => <path d={`M5 ${18 + i * 4}c34 -48 49 48 90 0`} />)}
+                            {name === 'Dither' && Array.from({ length: 63 }, (_, i) => <circle cx={10 + (i % 9) * 10} cy={10 + Math.floor(i / 9) * 10} r={1 + i / 16} fill="currentColor" stroke="none" />)}
+                        </svg>
+                        <span class="text-3xl"><Arrow /></span>
+                    </div>
+                    <h2 class="mt-5 text-3xl font-extrabold">{name}</h2>
+                    <p class="mt-1">{description}</p>
+                </a>
+            ))}
+        </nav>
+
+        <p class="mt-9 text-lg sm:text-xl">
+            Got a pen plotter? Explore <a class="ink-link" href="/plotter">xpen</a>,
+            my desktop studio for drawing with real ink.
+        </p>
+
+        <section id="gallery" class="pt-16">
+            <Heading type="h2">Gallery</Heading>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-8">
+                {gallery.map(({ src, alt }) => <Preview src={src} alt={alt} />)}
+            </div>
+        </section>
+        <Lightbox />
+    </div>
+</PageLayout>

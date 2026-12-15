@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+    <path fill="#ffdf57" d="M0 0h480v360H0z"/>
+    <defs>
+        <g id="ripple">
+            <path id="line" d="M35 100C110-76 285 290 445 70"/>
+            <use href="#line" y="5"/>
+            <use href="#line" y="10"/>
+            <use href="#line" y="15"/>
+            <use href="#line" y="20"/>
+        </g>
+        <g id="wave">
+            <use href="#ripple"/>
+            <use href="#ripple" y="25"/>
+            <use href="#ripple" y="50"/>
+            <use href="#ripple" y="75"/>
+            <use href="#ripple" y="100"/>
+            <use href="#ripple" y="125"/>
+        </g>
+    </defs>
+    <g fill="none" stroke-width="1.6">
+        <use href="#wave" stroke="#151513"/>
+        <use href="#wave" stroke="#e63618" transform="translate(480 368) rotate(180)"/>
+    </g>
+</svg>

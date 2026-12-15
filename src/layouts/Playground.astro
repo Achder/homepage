@@ -69,8 +69,11 @@ const ogImagePath = previewTargetPath ? `/preview/${previewTargetPath}` : undefi
     robots={robots}
 >
     <slot name="head" slot="head" />
-    <section class="px-4 sm:px-10 grid gap-10 w-full max-w-350">
-        <Heading type="h1">{heading}</Heading>
+    <section class="wrap grid gap-10">
+        <div>
+            <a href="/graphics" class="ink-link">← Graphics lab</a>
+            <Heading type="h1" class="mt-4">{heading}</Heading>
+        </div>
 
         <div class="grid gap-4 lg:grid-cols-[1fr_auto] playground">
             <div id="svg-controls" class="grid content-start gap-2 rounded-xs">
