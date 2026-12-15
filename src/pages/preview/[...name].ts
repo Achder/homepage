@@ -11,6 +11,8 @@ const indexPreviewToken = '__index__'
 
 async function waitForLayout(page: Page, selector?: string) {
     await page.waitForSelector('body')
+    // Dither loads its sample photo after the page load. Capture anyway if the network stays busy.
+    await page.waitForNetworkIdle({ idleTime: 500, timeout: 5000 }).catch(() => {})
     await page.evaluate(async () => {
         if ('fonts' in document) {
             await document.fonts.ready
@@ -224,66 +226,54 @@ export const GET: APIRoute = async (context) => {
                   type: 'png',
               })
 
-        const outputPage = await browser.newPage()
-        await outputPage.setViewport({
+        // Reuse the page so the frame can load the site's font from the same origin.
+        await page.setViewport({
             width: ogWidth,
             height: ogHeight,
             deviceScaleFactor: 1,
         })
-        await outputPage.setContent(`<!doctype html>
+        await page.setContent(`<!doctype html>
 <html>
-    <body style="margin:0;background:black">
-        <div id="frame">
-            <img id="image" alt="" />
-            <div id="overlay"></div>
-            <div id="title"></div>
-        </div>
+    <head>
+        <style>
+            @font-face {
+                font-family: 'Rethink Sans';
+                font-weight: 800;
+                src: url('/fonts/RethinkSans-ExtraBold.woff2') format('woff2');
+            }
+            * { box-sizing: border-box }
+            body { margin: 0; height: 100vh; padding: 34px 40px 40px 34px; background: #c1b6ff; color: #151513 }
+            img, h1 { border: 4px solid; box-shadow: 6px 7px #151513 }
+            img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 28px }
+            h1 {
+                position: absolute;
+                left: 66px;
+                bottom: 72px;
+                max-width: 1060px;
+                margin: 0;
+                padding: 14px 32px 20px;
+                border-radius: 24px;
+                background: #faf9f2;
+                font: 800 76px/1 'Rethink Sans', sans-serif;
+            }
+        </style>
+    </head>
+    <body>
+        <img alt="" />
+        <h1></h1>
     </body>
 </html>`)
 
         const croppedImageUrl = `data:image/png;base64,${Buffer.from(croppedImageBuffer).toString('base64')}`
 
-        await outputPage.evaluate(({ imageUrl, pageTitle }) => {
-            const frame = document.querySelector('#frame')
-            const image = document.querySelector('#image')
-            const overlay = document.querySelector('#overlay')
-            const title = document.querySelector('#title')
-
-            if (!(frame instanceof HTMLDivElement)) {
-                return
-            }
-
-            if (!(image instanceof HTMLImageElement)) {
-                return
-            }
-
-            frame.setAttribute(
-                'style',
-                'position:relative;width:100vw;height:100vh;overflow:hidden;background:black;font-family:system-ui,sans-serif;'
-            )
+        await page.evaluate(async ({ imageUrl, pageTitle }) => {
+            const image = document.querySelector('img')!
+            document.querySelector('h1')!.textContent = pageTitle
             image.src = imageUrl
-            image.setAttribute(
-                'style',
-                'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;'
-            )
-
-            if (overlay instanceof HTMLDivElement) {
-                overlay.setAttribute(
-                    'style',
-                    'position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 28%, rgba(0,0,0,0) 55%);pointer-events:none;'
-                )
-            }
-
-            if (title instanceof HTMLDivElement) {
-                title.textContent = pageTitle
-                title.setAttribute(
-                    'style',
-                    'position:absolute;left:48px;right:48px;bottom:40px;color:white;font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-0.03em;text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,0.45);'
-                )
-            }
+            await Promise.all([image.decode(), document.fonts.load("800 76px 'Rethink Sans'")])
         }, { imageUrl: croppedImageUrl, pageTitle })
 
-        const imageBuffer = await outputPage.screenshot({
+        const imageBuffer = await page.screenshot({
             type: 'png',
         })
 

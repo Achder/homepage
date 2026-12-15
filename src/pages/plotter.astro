@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets'
+import PageLayout from '../layouts/PageLayout.astro'
+import Heading from '../components/Heading.astro'
+import Arrow from '../components/icons/Arrow.astro'
+import studio from '../images/xpen.jpg'
+import icon from '../images/xpen-icon.svg'
+import knot from '../images/xpen-knot.svg'
+import orb from '../images/xpen-orb.svg'
+import twist from '../images/xpen-twist.svg'
+
+const drawings = [
+    {
+        title: 'Knot',
+        image: knot,
+        alt: 'Black rings weave over and under each other on pink paper',
+        note: 'I threaded rings along a knot. xpen skips the parts hidden behind the next loop.',
+    },
+    {
+        title: 'Orb',
+        image: orb,
+        alt: 'Blue ellipses form a transparent sphere tilted to one side',
+        note: 'This sphere has 36 slices. I kept the back lines so you can see straight through it.',
+    },
+    {
+        title: 'Twist',
+        image: twist,
+        alt: 'A twisting stack of black square outlines on yellow',
+        note: 'Think of a stack of 58 cards. Turn each one a little further than the last.',
+    },
+]
+---
+
+<PageLayout
+    title="xpen Studio | Thomas Meerpohl"
+    description="I built xpen to draw generative art with a Sekonic SPL-450+ pen plotter. See three drawings from Studio and get the macOS app’s source code."
+    ogImagePath="/og/plotter.png"
+>
+    <div class="wrap">
+        <section class="grid lg:grid-cols-[2fr_3fr] items-center gap-8 lg:gap-14">
+            <div>
+                <div class="flex items-center gap-5">
+                    <Image src={icon} alt="" class="w-16 sm:w-20 h-auto" />
+                    <Heading type="h1">xpen<span class="text-blue">.</span></Heading>
+                </div>
+                <p class="mt-6 text-xl sm:text-2xl text-balance">
+                    I built xpen to get my generative art off the screen and onto paper, one pen stroke at a time.
+                </p>
+                <p class="my-6 text-lg">
+                    It’s a desktop app for my Sekonic SPL-450+ pen plotter.
+                    I can draw in Studio or bring in an SVG or HPGL file.
+                </p>
+                <a class="pill" href="https://github.com/Achder/xpen">Get the source on GitHub <Arrow /></a>
+                <p class="mt-3 text-sm">Personal project · Build from source on macOS</p>
+            </div>
+            <Image src={studio} alt="xpen Studio showing the Grid tool in line art mode on a laptop" class="panel w-full" loading="eager" />
+        </section>
+
+        <section class="my-16 lg:my-24">
+            <Heading type="h2">Drawn in Studio</Heading>
+            <div class="grid md:grid-cols-3 gap-8 mt-8">
+                {drawings.map(({ title, image, alt, note }) => (
+                    <article>
+                        <Image src={image} alt={alt} class="panel w-full" />
+                        <h3 class="mt-6 mb-2 font-extrabold text-2xl">{title}</h3>
+                        <p>{note}</p>
+                    </article>
+                ))}
+            </div>
+        </section>
+
+        <section class="panel bg-white p-6 sm:p-10 grid md:grid-cols-2 gap-8">
+            <div>
+                <Heading type="h2">Pen to paper</Heading>
+                <p class="mt-5 text-lg">
+                    I use a ruler to calibrate the plotter. Studio then shows me exactly where the pen
+                    can reach. Before I send a drawing, I can see how far the pen will travel and how long the job should take.
+                </p>
+            </div>
+            <div class="text-lg self-center">
+                <p>
+                    Each ink color gets its own layer. I can swap pens between layers and follow the job in the queue.
+                    The print server runs inside xpen or on a Raspberry Pi next to the plotter.
+                </p>
+                <p class="mt-4">
+                    No plotter? Export an SVG or PNG, or try
+                    <a class="ink-link" href="/squaddle">Squaddle</a> and
+                    <a class="ink-link" href="/swirly">Swirly</a> in your browser.
+                </p>
+            </div>
+        </section>
+    </div>
+</PageLayout>

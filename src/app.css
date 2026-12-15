@@ -1,12 +1,73 @@
 @import 'tailwindcss';
 
 @theme {
-    --font-rethink: Rethink Sans;
+    --font-rethink: 'Rethink Sans', sans-serif;
     --font-fraunces: Fraunces;
-    --color-brand: #ff3c1a;
-    --color-dark: #000000;
+    --color-brand: #c1b6ff;
+    --color-dark: #151513;
+    --color-blue: #2f4cff;
 }
 
 @color-profile --iso-coated {
     src: url('/iso-coated-v2.icc');
+}
+
+:root {
+    --blue: var(--color-blue);
+    --paper: #faf9f2;
+    --yellow: #ffdf57;
+    --pink: #ffaccc;
+    background: var(--paper);
+}
+
+::selection { color: white; background: var(--blue) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px }
+
+.wrap {
+    width: min(88%, 1260px);
+    margin-inline: auto;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 23px;
+    border-radius: 999px;
+    background: var(--color-dark);
+    color: white;
+    font-weight: 800;
+}
+
+.pill:hover { background: var(--blue) }
+
+.ink-link {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+    font-weight: 800;
+}
+
+.ink-link:hover { text-decoration: none }
+
+.panel {
+    border: 2px solid var(--color-dark);
+    border-radius: 20px;
+    box-shadow: 4px 5px var(--color-dark);
+    overflow: hidden;
+}
+
+a.panel:hover {
+    transform: translate(-2px, -3px);
+    box-shadow: 6px 8px var(--color-dark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a.panel { transition: transform 160ms ease, box-shadow 160ms ease }
+}
+
+@media (max-width: 720px) {
+    .wrap { width: 90% }
+    .pill { font-size: 0.94rem; padding: 10px 18px }
 }

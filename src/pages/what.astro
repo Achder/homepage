@@ -3,6 +3,27 @@ import PageLayout from '../layouts/PageLayout.astro'
 import Heading from '../components/Heading.astro'
 import Timeline from '../components/Timeline.astro'
 import TimelineEntry from '../components/TimelineEntry.astro'
+import Arrow from '../components/icons/Arrow.astro'
+import { Image } from 'astro:assets'
+import FitTrackPromoShot from '../images/fittrack-promoshot.webp'
+import ShrimpTideOg from '../images/shrimptide-og.webp'
+
+const sideProjects = [
+    {
+        name: 'FitTrack AI',
+        href: 'https://ai.fit.meerpohl.dev',
+        image: FitTrackPromoShot,
+        description:
+            'Describe your goal and the AI writes your training plan. Log every set and see your progress.',
+    },
+    {
+        name: 'Shrimp Tide',
+        href: 'https://shrimptide.app',
+        image: ShrimpTideOg,
+        description:
+            'Time tracking for software agencies. Book hours onto customers, projects and tasks, approve them, and hand them to invoicing without a spreadsheet in between.',
+    },
+]
 
 const siteUrl = Astro.site?.toString() ?? 'https://meerpohl.dev/'
 const pageUrl = new URL('what', siteUrl).toString()
@@ -50,10 +71,32 @@ const pageSchema = JSON.stringify({
     <Fragment slot="head">
         <script is:inline type="application/ld+json" set:html={pageSchema} />
     </Fragment>
-    <div class="px-4 sm:px-10 grid gap-10 w-full max-w-350">
-        <Heading type="h1" class="text-7xl">What I do</Heading>
+    <div class="wrap grid gap-9">
+        <Heading type="h1">My work<span class="text-blue">.</span></Heading>
+        <p class="max-w-3xl text-xl sm:text-2xl text-pretty">
+            I’m co-CEO at <a class="ink-link" href="https://shrimpdigital.de/en/">Shrimp Digital GmbH</a>
+            in Dresden. I’ve been building software since 2016, from music tools to business apps.
+            These days I mostly use JavaScript and TypeScript. I still get a kick out of shipping the first version.
+        </p>
+
+        <Heading type="h2">Side projects</Heading>
+        <div class="grid gap-6 md:grid-cols-2">
+            {sideProjects.map(({ name, href, image, description }) => (
+                <a class="panel bg-white" href={href}>
+                    <Image src={image} alt="" class="w-full aspect-[1200/630] object-cover border-b-2" />
+                    <div class="p-6">
+                        <h3 class="flex items-center justify-between text-2xl font-extrabold mb-2">{name}<Arrow /></h3>
+                        <p>{description}</p>
+                    </div>
+                </a>
+            ))}
+        </div>
+
+        <Heading type="h2" class="mt-8">Project history</Heading>
 
         <Timeline>
+            <TimelineEntry timerange="05.2026" title="🦐 Co-founded Shrimp Digital GmbH" />
+
             <TimelineEntry
                 timerange="10.2025 - ongoing"
                 title="IOT Plan"
