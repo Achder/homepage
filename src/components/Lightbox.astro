@@ -17,6 +17,15 @@ import Close from './icons/Close.astro'
     </button>
 
     <button
+        id="lightbox-zoom"
+        type="button"
+        hidden
+        class="absolute right-20 top-5 z-10 h-10 cursor-pointer rounded-full bg-black/70 px-4 text-sm font-bold text-white hover:bg-blue"
+    >
+        Actual size
+    </button>
+
+    <button
         id="lightbox-prev"
         type="button"
         class="absolute left-2 z-10 grid size-12 place-items-center rounded-full cursor-pointer bg-black/50 text-3xl text-white transition-colors hover:bg-blue sm:left-6"
@@ -25,11 +34,13 @@ import Close from './icons/Close.astro'
         ‹
     </button>
 
-    <img
-        id="lightbox-image"
-        class="max-h-full max-w-full rounded-sm object-contain shadow-2xl"
-        alt=""
-    />
+    <div id="lightbox-viewport" class="flex size-full overflow-auto overscroll-contain">
+        <img
+            id="lightbox-image"
+            class="m-auto max-h-full max-w-full shrink-0 rounded-sm object-contain shadow-2xl"
+            alt=""
+        />
+    </div>
 
     <button
         id="lightbox-next"
@@ -43,18 +54,40 @@ import Close from './icons/Close.astro'
 
 <style>
     :global(body:has(#lightbox[open])) { overflow: hidden }
+
+    #lightbox-image[data-zoomed] {
+        max-width: none;
+        max-height: none;
+        cursor: zoom-out;
+    }
 </style>
 
 <script>
     const lightbox = document.querySelector<HTMLDialogElement>('#lightbox')!
     const imageEl = lightbox.querySelector('img')!
+    const viewport = lightbox.querySelector<HTMLElement>('#lightbox-viewport')!
+    const zoom = lightbox.querySelector<HTMLButtonElement>('#lightbox-zoom')!
     const items = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-item'))
     let current = 0
+
+    function setZoom(active: boolean, x = 0.5, y = 0.5) {
+        if (active && !imageEl.naturalWidth) return
+        imageEl.toggleAttribute('data-zoomed', active)
+        zoom.textContent = active ? 'Fit to screen' : 'Actual size'
+        if (active) {
+            viewport.scrollLeft = x * imageEl.clientWidth - viewport.clientWidth / 2
+            viewport.scrollTop = y * imageEl.clientHeight - viewport.clientHeight / 2
+        }
+    }
 
     function show(index: number) {
         current = (index + items.length) % items.length
         const img = items[current].querySelector('img')!
-        imageEl.src = img.currentSrc || img.src
+        const large = items[current].dataset.large
+        setZoom(false)
+        zoom.hidden = !large
+        imageEl.classList.toggle('cursor-zoom-in', !!large)
+        imageEl.src = large || img.currentSrc || img.src
         imageEl.alt = img.alt
     }
 
@@ -69,8 +102,16 @@ import Close from './icons/Close.astro'
     lightbox.querySelector('#lightbox-prev')!.addEventListener('click', () => show(current - 1))
     lightbox.querySelector('#lightbox-next')!.addEventListener('click', () => show(current + 1))
 
+    zoom.addEventListener('click', () => setZoom(!imageEl.hasAttribute('data-zoomed')))
+    imageEl.addEventListener('click', (event) => {
+        if (zoom.hidden) return lightbox.close()
+        const x = event.offsetX / imageEl.clientWidth
+        const y = event.offsetY / imageEl.clientHeight
+        setZoom(!imageEl.hasAttribute('data-zoomed'), x, y)
+    })
+
     lightbox.addEventListener('click', (event) => {
-        if (event.target === lightbox || event.target === imageEl) lightbox.close()
+        if (event.target === lightbox || event.target === viewport) lightbox.close()
     })
 
     lightbox.addEventListener('keydown', (event) => {
