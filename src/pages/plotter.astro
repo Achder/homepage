@@ -2,12 +2,22 @@
 import { Image } from 'astro:assets'
 import PageLayout from '../layouts/PageLayout.astro'
 import Heading from '../components/Heading.astro'
+import Preview from '../components/Preview.astro'
+import Lightbox from '../components/Lightbox.astro'
 import Arrow from '../components/icons/Arrow.astro'
 import studio from '../images/xpen.jpg'
 import icon from '../images/xpen-icon.svg'
 import knot from '../images/xpen-knot.svg'
 import orb from '../images/xpen-orb.svg'
 import twist from '../images/xpen-twist.svg'
+import ember from '../images/plot-ember.avif'
+import emberLarge from '../images/plot-ember-large.avif'
+import silk from '../images/plot-silk.avif'
+import silkLarge from '../images/plot-silk-large.avif'
+import vortex from '../images/plot-vortex.avif'
+import vortexLarge from '../images/plot-vortex-large.avif'
+import waves from '../images/plot-waves.avif'
+import wavesLarge from '../images/plot-waves-large.avif'
 
 const drawings = [
     {
@@ -29,11 +39,18 @@ const drawings = [
         note: 'Think of a stack of 58 cards. Turn each one a little further than the last.',
     },
 ]
+
+const plots = [
+    { src: ember, large: emberLarge, alt: 'Pen plot of deep folds in red, orange and pink lines' },
+    { src: waves, large: wavesLarge, alt: 'Pen plot of rolling waves in blue, green, orange and black lines' },
+    { src: silk, large: silkLarge, alt: 'Pen plot of draped cloth in shimmering violet, green and brown lines' },
+    { src: vortex, large: vortexLarge, alt: 'Pen plot of curved lines that sweep into two dark red points' },
+]
 ---
 
 <PageLayout
     title="xpen Studio | Thomas Meerpohl"
-    description="I built xpen to draw generative art with a Sekonic SPL-450+ pen plotter. See three drawings from Studio and get the macOS app’s source code."
+    description="I built xpen to draw generative art with a Sekonic SPL-450+ pen plotter. See drawings from Studio, finished plots on paper, and get the macOS app’s source code."
     ogImagePath="/og/plotter.png"
 >
     <div class="wrap">
@@ -69,6 +86,14 @@ const drawings = [
             </div>
         </section>
 
+        <section class="my-16 lg:my-24">
+            <Heading type="h2">Plotted on paper</Heading>
+            <p class="mt-5 text-lg">Real pens, real ink. Open a plot to follow the lines up close.</p>
+            <div class="grid sm:grid-cols-2 gap-6 sm:gap-8 mt-8">
+                {plots.map(({ src, large, alt }) => <Preview src={src} large={large} alt={alt} />)}
+            </div>
+        </section>
+
         <section class="panel bg-white p-6 sm:p-10 grid md:grid-cols-2 gap-8">
             <div>
                 <Heading type="h2">Satin in ink</Heading>
@@ -90,5 +115,6 @@ const drawings = [
                 </p>
             </div>
         </section>
+        <Lightbox />
     </div>
 </PageLayout>
